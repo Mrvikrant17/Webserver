@@ -1,0 +1,27 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: job-platform
+
+spec:
+  replicas: 2
+
+  selector:
+    matchLabels:
+      app: job-platform
+
+  template:
+    metadata:
+      labels:
+        app: job-platform
+
+    spec:
+      containers:
+        - name: job-platform
+          image: vikrant1704/job-platform:latest
+
+          ports:
+            - containerPort: 8080
+
+          imagePullPolicy: Always
